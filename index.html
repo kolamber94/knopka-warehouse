@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Склад</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --brand:#274E5A;--brand-h:#3A6B7A;--brand-dim:#EBF2F4;--brand-b:#B8D4DA;
+  --magenta:#FF3EB5;--magenta-dim:#FFF0F8;--magenta-b:#FFAEDD;
+  --bg:#F6F8F9;--surf:#fff;--brd:#E2E8EA;
+  --text:#1A2E34;--muted:#6B8A93;--r:10px;
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.app{width:100%;max-width:400px}
+.pin-screen{display:flex;flex-direction:column;gap:36px}
+.logo{text-align:center;padding-top:8px}
+.logo-brand{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.logo-title{font-size:26px;font-weight:700;color:var(--brand);margin-top:6px}
+.logo-sub{font-size:14px;color:var(--muted);margin-top:2px}
+.pin-box{background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:28px 24px}
+.pin-label{text-align:center;font-size:14px;color:var(--muted);margin-bottom:20px}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
+.pin-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--brd);background:transparent;transition:all .15s}
+.pin-dot.filled{background:var(--brand);border-color:var(--brand)}
+.pin-dot.error{background:#EF4444;border-color:#EF4444}
+.pin-input{width:100%;background:var(--bg);border:1.5px solid var(--brd);border-radius:var(--r);color:transparent;caret-color:transparent;font-size:28px;letter-spacing:.6em;text-align:center;padding:16px;outline:none;-webkit-text-security:disc}
+.pin-input:focus{border-color:var(--brand)}
+.pin-input.error{border-color:#EF4444;animation:shake .3s}
+.pin-error{text-align:center;color:#EF4444;font-size:13px;min-height:18px;margin-top:10px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.main-screen{display:none;flex-direction:column;gap:14px}
+.main-screen.visible{display:flex}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.topbar-title{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.logout-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:4px 8px}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:18px}
+.field-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.art-preview{background:var(--brand-dim);border:1.5px solid var(--brand-b);border-radius:var(--r);padding:14px 16px;text-align:center;margin-bottom:14px;font-size:19px;font-weight:700;color:var(--brand);letter-spacing:.06em;min-height:50px;display:flex;align-items:center;justify-content:center}
+.art-seg{color:var(--brand)}
+.art-sep{color:var(--brand-b)}
+.art-ph{color:var(--brand-b);font-weight:400;font-style:italic;font-size:16px}
+.seg-row{display:flex;gap:8px;margin-bottom:8px}
+.seg-row:last-child{margin-bottom:0}
+.sel-btn{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;padding:12px 6px;cursor:pointer;transition:all .15s;text-align:center;position:relative}
+.sel-btn:active{transform:scale(.95)}
+.sel-btn.active{background:var(--magenta-dim);border-color:var(--magenta);color:var(--magenta)}
+.sel-btn.active::after{content:"✓";position:absolute;top:4px;right:6px;font-size:10px;font-weight:700;color:var(--magenta);opacity:.8}
+.model-row{display:flex;gap:8px;align-items:center}
+.model-input{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--text);font-size:15px;font-weight:600;padding:12px 12px;outline:none;text-transform:uppercase;letter-spacing:.04em;transition:border-color .15s}
+.model-input:focus{border-color:var(--magenta)}
+.model-input::placeholder{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;font-size:13px}
+.model-clear{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px;line-height:1}
+.place-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:7px}
+.place-grid-d{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.place-btn{background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--text);font-size:15px;font-weight:600;padding:12px 4px;cursor:pointer;transition:all .15s;text-align:center;position:relative}
+.place-btn:active{transform:scale(.95)}
+.place-btn.active{background:var(--magenta-dim);border-color:var(--magenta);color:var(--magenta)}
+.place-preview{text-align:center;font-size:22px;font-weight:700;color:var(--magenta);letter-spacing:.06em;min-height:30px;margin-top:8px}
+.place-preview.empty{font-size:14px;color:var(--muted);font-weight:400;line-height:30px}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cond-btn{background:var(--bg);border:1.5px solid var(--brd);border-radius:var(--r);color:var(--text);font-size:13px;font-weight:600;padding:14px 8px;cursor:pointer;transition:all .15s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+.cond-btn:active{transform:scale(.97)}
+.cond-num{font-size:22px;font-weight:700;line-height:1;color:var(--muted)}
+.cond-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.cond-btn.active{background:var(--magenta-dim);border-color:var(--magenta);color:var(--magenta)}
+.cond-btn.active .cond-num{color:var(--magenta)}
+.cond-btn.active::after{content:"✓";position:absolute;top:6px;right:8px;font-size:11px;font-weight:700;color:var(--magenta)}
+#c5:not(.active){border-left:3px solid #22C55E}
+#c4:not(.active){border-left:3px solid var(--brand)}
+#c3:not(.active){border-left:3px solid #D97706}
+#c2:not(.active){border-left:3px solid #EF4444}
+.submit-btn{width:100%;background:var(--brand);border:none;border-radius:var(--r);color:#fff;font-size:16px;font-weight:700;padding:17px;cursor:pointer;transition:all .15s;letter-spacing:.03em}
+.submit-btn:hover{background:var(--brand-h)}
+.submit-btn:active{transform:scale(.98)}
+.submit-btn:disabled{background:var(--brd);color:var(--muted);cursor:not-allowed;transform:none}
+.submit-btn.loading{opacity:.7;cursor:not-allowed}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:13px 22px;border-radius:100px;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;z-index:100}
+.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#EF4444}
+.recent-wrap{display:flex;flex-direction:column;gap:8px}
+.recent-lbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.recent-item{background:var(--surf);border:1px solid var(--brd);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
+.recent-art{font-size:13px;font-weight:600;color:var(--text)}
+.recent-meta{font-size:12px;color:var(--muted);margin-top:1px}
+.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap;background:var(--magenta-dim);color:var(--magenta)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="pin-screen" id="pinScreen">
+    <div class="logo">
+      <div class="logo-brand">Mobi.Decor</div>
+      <div class="logo-title">Склад</div>
+      <div class="logo-sub">Управление остатками</div>
+    </div>
+    <div class="pin-box">
+      <div class="pin-label">Введите пин-код</div>
+      <div class="pin-dots">
+        <div class="pin-dot" id="d0"></div><div class="pin-dot" id="d1"></div>
+        <div class="pin-dot" id="d2"></div><div class="pin-dot" id="d3"></div>
+      </div>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" class="pin-input" id="pinInput" maxlength="4" autocomplete="off"/>
+      <div class="pin-error" id="pinError"></div>
+    </div>
+  </div>
+
+  <div class="main-screen" id="mainScreen">
+    <div class="topbar">
+      <div class="topbar-title">Добавить на склад</div>
+      <button class="logout-btn" onclick="logout()">Выйти</button>
+    </div>
+
+    <div class="card">
+      <div class="field-label">Артикул</div>
+      <div class="art-preview" id="artPreview"><span class="art-ph">выберите параметры ниже</span></div>
+
+      <div class="field-label">Материал</div>
+      <div class="seg-row">
+        <button class="sel-btn" id="mat-OFE" onclick="selMat('OFE')">OFE — флизелин</button>
+        <button class="sel-btn" id="mat-OFK" onclick="selMat('OFK')">OFK — бумага</button>
+      </div>
+
+      <div class="field-label" style="margin-top:14px">Модель</div>
+      <div class="model-row">
+        <input type="text" class="model-input" id="modelInput" placeholder="например K7G" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false"/>
+        <button class="model-clear" onclick="clearModel()">×</button>
+      </div>
+
+      <div class="field-label" style="margin-top:14px">Ширина, см</div>
+      <div class="seg-row">
+        <button class="sel-btn" id="w-300" onclick="selW('300')">300</button>
+        <button class="sel-btn" id="w-360" onclick="selW('360')">360</button>
+        <button class="sel-btn" id="w-400" onclick="selW('400')">400</button>
+      </div>
+      <div class="seg-row">
+        <button class="sel-btn" id="w-450" onclick="selW('450')">450</button>
+        <button class="sel-btn" id="w-500" onclick="selW('500')">500</button>
+        <button class="sel-btn" id="w-600" onclick="selW('600')">600</button>
+      </div>
+
+      <div class="field-label" style="margin-top:14px">Высота, см</div>
+      <div class="seg-row">
+        <button class="sel-btn" id="h-250" onclick="selH('250')">250</button>
+        <button class="sel-btn" id="h-270" onclick="selH('270')">270</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field-label">Место хранения</div>
+      <div class="place-grid" id="letterGrid"></div>
+      <div class="place-grid-d" id="digitGrid" style="margin-top:7px"></div>
+      <div class="place-preview empty" id="placePreview">не выбрано</div>
+    </div>
+
+    <div class="card">
+      <div class="field-label">Состояние</div>
+      <div class="cond-grid">
+        <button class="cond-btn" id="c5" onclick="selCond(5)"><span class="cond-num">5</span><span class="cond-lbl">Как новый</span></button>
+        <button class="cond-btn" id="c4" onclick="selCond(4)"><span class="cond-num">4</span><span class="cond-lbl">Хорошее</span></button>
+        <button class="cond-btn" id="c3" onclick="selCond(3)"><span class="cond-num">3</span><span class="cond-lbl">Утюг</span></button>
+        <button class="cond-btn" id="c2" onclick="selCond(2)"><span class="cond-num">2</span><span class="cond-lbl">Брак</span></button>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="doSubmit()" disabled>Добавить на склад</button>
+
+    <div class="recent-wrap" id="recentWrap" style="display:none">
+      <div class="recent-lbl">Только что добавлено</div>
+      <div id="recentList"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════
+// НАСТРОЙКИ — поменяй перед деплоем
+// ═══════════════════════════════════════
+const PIN = "1234";
+const SCRIPT_URL = "";
+// ═══════════════════════════════════════
+
+const COND_LABELS={5:"Как новый",4:"Хорошее",3:"Утюг",2:"Брак"};
+const LETTERS=["A","B","C","D","E","F","K","L"];
+const DIGITS=["0","1","2","3","4","5","6","7","8","9"];
+let sMat=null,sW=null,sH=null,sLetter=null,sDigit=null,sCond=null,recent=[];
+
+const modelInput=document.getElementById("modelInput");
+modelInput.addEventListener("input",()=>{updateArtPreview();checkReady()});
+
+function selMat(v){["OFE","OFK"].forEach(x=>document.getElementById("mat-"+x).classList.remove("active"));sMat=v;document.getElementById("mat-"+v).classList.add("active");updateArtPreview();checkReady()}
+function selW(v){["300","360","400","450","500","600"].forEach(x=>document.getElementById("w-"+x).classList.remove("active"));sW=v;document.getElementById("w-"+v).classList.add("active");updateArtPreview();checkReady()}
+function selH(v){["250","270"].forEach(x=>document.getElementById("h-"+x).classList.remove("active"));sH=v;document.getElementById("h-"+v).classList.add("active");updateArtPreview();checkReady()}
+function clearModel(){modelInput.value="";updateArtPreview();checkReady()}
+
+function getArticle(){const m=modelInput.value.trim().toUpperCase();if(!sMat||!m||!sW||!sH)return null;return`${sMat}-${m}-${sW}-${sH}`}
+
+function updateArtPreview(){
+  const el=document.getElementById("artPreview"),m=modelInput.value.trim().toUpperCase(),art=getArticle();
+  if(art){el.innerHTML=`<span class="art-seg">${art}</span>`;return}
+  const mat=sMat?`<span class="art-seg">${sMat}</span>`:`<span class="art-ph">MAT</span>`;
+  const mod=m?`<span class="art-seg">${m}</span>`:`<span class="art-ph">MOD</span>`;
+  const wid=sW?`<span class="art-seg">${sW}</span>`:`<span class="art-ph">ШИР</span>`;
+  const hei=sH?`<span class="art-seg">${sH}</span>`:`<span class="art-ph">ВЫС</span>`;
+  const sep=`<span class="art-sep">-</span>`;
+  el.innerHTML=mat+sep+mod+sep+wid+sep+hei;
+}
+
+function buildGrids(){
+  const lg=document.getElementById("letterGrid");
+  LETTERS.forEach(l=>{const b=document.createElement("button");b.className="place-btn";b.textContent=l;b.id="L"+l;b.onclick=()=>selLetter(l);lg.appendChild(b)});
+  const dg=document.getElementById("digitGrid");
+  DIGITS.forEach(d=>{const b=document.createElement("button");b.className="place-btn";b.textContent=d;b.id="N"+d;b.onclick=()=>selDigit(d);dg.appendChild(b)});
+}
+
+function selLetter(l){if(sLetter)document.getElementById("L"+sLetter).classList.remove("active");sLetter=l;document.getElementById("L"+l).classList.add("active");updatePlace();checkReady()}
+function selDigit(d){if(sDigit!==null)document.getElementById("N"+sDigit).classList.remove("active");sDigit=d;document.getElementById("N"+d).classList.add("active");updatePlace();checkReady()}
+function updatePlace(){const p=document.getElementById("placePreview");if(sLetter||sDigit!==null){p.textContent=(sLetter||"?")+(sDigit!==null?sDigit:"?");p.className="place-preview"}else{p.textContent="не выбрано";p.className="place-preview empty"}}
+
+function selCond(n){[2,3,4,5].forEach(i=>document.getElementById("c"+i).classList.remove("active"));sCond=n;document.getElementById("c"+n).classList.add("active");checkReady()}
+function checkReady(){document.getElementById("submitBtn").disabled=!(getArticle()&&sLetter&&sDigit!==null&&sCond)}
+
+async function doSubmit(){
+  const article=getArticle(),place=sLetter+sDigit,cond=sCond,condLabel=COND_LABELS[cond];
+  const btn=document.getElementById("submitBtn");
+  btn.disabled=true;btn.textContent="Добавляю...";btn.classList.add("loading");
+  if(!SCRIPT_URL){await new Promise(r=>setTimeout(r,600));onSuccess(article,place,cond,condLabel);return}
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({article,place,condition:cond,conditionLabel:condLabel,date:new Date().toLocaleDateString("ru-RU")})});
+    onSuccess(article,place,cond,condLabel);
+  }catch(e){showToast("Ошибка соединения",true);btn.disabled=false;btn.textContent="Добавить на склад";btn.classList.remove("loading")}
+}
+
+function onSuccess(article,place,cond,condLabel){
+  recent.unshift({article,place,cond,condLabel,time:new Date()});
+  if(recent.length>5)recent.pop();
+  renderRecent();showToast(article+" → "+place);resetForm();
+  document.getElementById("submitBtn").textContent="Добавить на склад";
+  document.getElementById("submitBtn").classList.remove("loading");
+}
+
+function resetForm(){
+  ["OFE","OFK"].forEach(x=>document.getElementById("mat-"+x).classList.remove("active"));
+  ["300","360","400","450","500","600"].forEach(x=>document.getElementById("w-"+x).classList.remove("active"));
+  ["250","270"].forEach(x=>document.getElementById("h-"+x).classList.remove("active"));
+  modelInput.value="";
+  if(sLetter){document.getElementById("L"+sLetter).classList.remove("active");sLetter=null}
+  if(sDigit!==null){document.getElementById("N"+sDigit).classList.remove("active");sDigit=null}
+  if(sCond){document.getElementById("c"+sCond).classList.remove("active");sCond=null}
+  sMat=null;sW=null;sH=null;
+  document.getElementById("placePreview").textContent="не выбрано";
+  document.getElementById("placePreview").className="place-preview empty";
+  document.getElementById("submitBtn").disabled=true;
+  updateArtPreview();
+}
+
+function renderRecent(){
+  if(!recent.length)return;
+  document.getElementById("recentWrap").style.display="flex";
+  document.getElementById("recentList").innerHTML=recent.map(r=>{
+    const mins=Math.floor((new Date()-r.time)/60000),t=mins===0?"только что":mins+"мин назад";
+    return`<div class="recent-item" style="margin-bottom:6px"><div><div class="recent-art">${r.article} · ${r.place}</div><div class="recent-meta">${t}</div></div><span class="badge">${r.cond} — ${r.condLabel}</span></div>`;
+  }).join("");
+}
+
+function showToast(msg,err=false){
+  const t=document.getElementById("toast");
+  t.textContent=err?"⚠ "+msg:"✓ "+msg;t.className="toast"+(err?" err":"");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add("visible")));
+  setTimeout(()=>t.classList.remove("visible"),2500);
+}
+
+const pinInput=document.getElementById("pinInput");
+pinInput.addEventListener("input",()=>{
+  const v=pinInput.value.replace(/\D/g,"").slice(0,4);pinInput.value=v;
+  for(let i=0;i<4;i++)document.getElementById("d"+i).className="pin-dot"+(i<v.length?" filled":"");
+  document.getElementById("pinError").textContent="";
+  if(v.length===4){
+    if(v===PIN){showMain()}
+    else{
+      pinInput.classList.add("error");
+      document.querySelectorAll(".pin-dot").forEach(d=>d.className="pin-dot error");
+      document.getElementById("pinError").textContent="Неверный пин-код";
+      setTimeout(()=>{pinInput.classList.remove("error");pinInput.value="";document.querySelectorAll(".pin-dot").forEach(d=>d.className="pin-dot");document.getElementById("pinError").textContent=""},800);
+    }
+  }
+});
+
+function showMain(){document.getElementById("pinScreen").style.display="none";document.getElementById("mainScreen").classList.add("visible")}
+function logout(){document.getElementById("pinScreen").style.display="flex";document.getElementById("mainScreen").classList.remove("visible");pinInput.value="";document.querySelectorAll(".pin-dot").forEach(d=>d.className="pin-dot");resetForm()}
+
+buildGrids();updateArtPreview();pinInput.focus();
+</script>
+</body>
+</html>
