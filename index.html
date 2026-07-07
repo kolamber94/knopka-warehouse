@@ -30,25 +30,27 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .pin-input.error{border-color:#EF4444;animation:shake .3s}
 .pin-error{text-align:center;color:#EF4444;font-size:13px;min-height:18px;margin-top:10px}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.main-screen{display:none;flex-direction:column;gap:14px}
+.main-screen{display:none;flex-direction:column;gap:0}
 .main-screen.visible{display:flex}
+.tabs{display:flex;background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:4px;margin-bottom:14px;gap:4px}
+.tab-btn{flex:1;padding:10px;border:none;background:transparent;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--brand);color:#fff}
+.tab-content{display:none;flex-direction:column;gap:14px}
+.tab-content.active{display:flex}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
 .topbar-title{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .logout-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:4px 8px}
 .card{background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:18px}
 .field-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .art-preview{background:var(--brand-dim);border:1.5px solid var(--brand-b);border-radius:var(--r);padding:14px 16px;text-align:center;margin-bottom:14px;font-size:19px;font-weight:700;color:var(--brand);letter-spacing:.06em;min-height:50px;display:flex;align-items:center;justify-content:center}
-.art-seg{color:var(--brand)}
-.art-sep{color:var(--brand-b)}
-.art-ph{color:var(--brand-b);font-weight:400;font-style:italic;font-size:16px}
-.seg-row{display:flex;gap:8px;margin-bottom:8px}
-.seg-row:last-child{margin-bottom:0}
+.art-seg{color:var(--brand)}.art-sep{color:var(--brand-b)}.art-ph{color:var(--brand-b);font-weight:400;font-style:italic;font-size:16px}
+.seg-row{display:flex;gap:8px;margin-bottom:8px}.seg-row:last-child{margin-bottom:0}
 .sel-btn{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;padding:12px 6px;cursor:pointer;transition:all .15s;text-align:center;position:relative}
 .sel-btn:active{transform:scale(.95)}
 .sel-btn.active{background:var(--magenta-dim);border-color:var(--magenta);color:var(--magenta)}
 .sel-btn.active::after{content:"✓";position:absolute;top:4px;right:6px;font-size:10px;font-weight:700;color:var(--magenta);opacity:.8}
 .model-row{display:flex;gap:8px;align-items:center}
-.model-input{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--text);font-size:15px;font-weight:600;padding:12px 12px;outline:none;text-transform:uppercase;letter-spacing:.04em;transition:border-color .15s}
+.model-input{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--text);font-size:15px;font-weight:600;padding:12px;outline:none;text-transform:uppercase;letter-spacing:.04em;transition:border-color .15s}
 .model-input:focus{border-color:var(--magenta)}
 .model-input::placeholder{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;font-size:13px}
 .model-clear{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px;line-height:1}
@@ -76,7 +78,44 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .submit-btn:active{transform:scale(.98)}
 .submit-btn:disabled{background:var(--brd);color:var(--muted);cursor:not-allowed;transform:none}
 .submit-btn.loading{opacity:.7;cursor:not-allowed}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:13px 22px;border-radius:100px;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;z-index:100}
+.search-input-wrap{display:flex;gap:8px}
+.search-input{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:var(--r);color:var(--text);font-size:16px;font-weight:600;padding:14px 16px;outline:none;text-transform:uppercase;letter-spacing:.04em;transition:border-color .15s}
+.search-input:focus{border-color:var(--brand)}
+.search-input::placeholder{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;font-size:14px}
+.search-btn{background:var(--brand);border:none;border-radius:var(--r);color:#fff;font-size:14px;font-weight:700;padding:14px 18px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.search-btn:hover{background:var(--brand-h)}
+.search-btn:disabled{background:var(--brd);color:var(--muted);cursor:not-allowed}
+.search-status{text-align:center;font-size:14px;color:var(--muted);padding:12px 0}
+.results-list{display:flex;flex-direction:column;gap:8px}
+.result-item{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.result-item.cond-bad{border-left:3px solid #EF4444}
+.result-item.cond-ok{border-left:3px solid #D97706}
+.result-item.cond-good{border-left:3px solid var(--brand)}
+.result-item.cond-new{border-left:3px solid #22C55E}
+.result-item.removing{opacity:.4;pointer-events:none;transition:opacity .3s}
+.result-left{flex:1;min-width:0}
+.result-article{font-size:14px;font-weight:700;color:var(--text)}
+.result-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.result-center{text-align:center;min-width:44px}
+.result-place{font-size:22px;font-weight:800;color:var(--brand);line-height:1}
+.result-cond{font-size:11px;color:var(--muted);margin-top:2px}
+.take-btn{background:#EF4444;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;padding:10px 12px;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.take-btn:active{transform:scale(.95)}
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:200;padding:16px}
+.confirm-overlay.hidden{display:none}
+.confirm-box{background:var(--surf);border-radius:20px;padding:24px;width:100%;max-width:400px}
+.confirm-title{font-size:17px;font-weight:700;color:var(--text);margin-bottom:6px}
+.confirm-article{font-size:20px;font-weight:800;color:var(--brand);margin-bottom:4px;letter-spacing:.03em}
+.confirm-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+.confirm-btns{display:flex;gap:10px}
+.confirm-cancel{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:var(--r);color:var(--text);font-size:15px;font-weight:600;padding:14px;cursor:pointer}
+.confirm-ok{flex:1;background:#EF4444;border:none;border-radius:var(--r);color:#fff;font-size:15px;font-weight:700;padding:14px;cursor:pointer}
+.no-results{text-align:center;padding:24px 16px;background:var(--surf);border:1px solid var(--brd);border-radius:14px}
+.no-results-icon{font-size:32px;margin-bottom:8px}
+.no-results-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px}
+.no-results-sub{font-size:13px;color:var(--muted)}
+.results-count{font-size:12px;color:var(--muted);font-weight:600;padding:0 2px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:13px 22px;border-radius:100px;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;z-index:300}
 .toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{background:#EF4444}
 .recent-wrap{display:flex;flex-direction:column;gap:8px}
@@ -89,7 +128,6 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 </head>
 <body>
 <div class="app">
-
   <div class="pin-screen" id="pinScreen">
     <div class="logo">
       <div class="logo-brand">Mobi.Decor</div>
@@ -109,75 +147,97 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
   <div class="main-screen" id="mainScreen">
     <div class="topbar">
-      <div class="topbar-title">Добавить на склад</div>
+      <div class="topbar-title">Склад</div>
       <button class="logout-btn" onclick="logout()">Выйти</button>
     </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-add" onclick="switchTab('add')">➕ Добавить</button>
+      <button class="tab-btn" id="tab-search" onclick="switchTab('search')">🔍 Поиск</button>
+    </div>
 
-    <div class="card">
-      <div class="field-label">Артикул</div>
-      <div class="art-preview" id="artPreview"><span class="art-ph">выберите параметры ниже</span></div>
-
-      <div class="field-label">Материал</div>
-      <div class="seg-row">
-        <button class="sel-btn" id="mat-OFE" onclick="selMat('OFE')">OFE — флизелин</button>
-        <button class="sel-btn" id="mat-OFK" onclick="selMat('OFK')">OFK — Крошка</button>
+    <div class="tab-content active" id="content-add">
+      <div class="card">
+        <div class="field-label">Артикул</div>
+        <div class="art-preview" id="artPreview"><span class="art-ph">выберите параметры ниже</span></div>
+        <div class="field-label">Материал</div>
+        <div class="seg-row">
+          <button class="sel-btn" id="mat-OFE" onclick="selMat('OFE')">OFE — флизелин</button>
+          <button class="sel-btn" id="mat-OFK" onclick="selMat('OFK')">OFK — бумага</button>
+        </div>
+        <div class="field-label" style="margin-top:14px">Модель</div>
+        <div class="model-row">
+          <input type="text" class="model-input" id="modelInput" placeholder="например K7G" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false"/>
+          <button class="model-clear" onclick="clearModel()">×</button>
+        </div>
+        <div class="field-label" style="margin-top:14px">Ширина, см</div>
+        <div class="seg-row">
+          <button class="sel-btn" id="w-300" onclick="selW('300')">300</button>
+          <button class="sel-btn" id="w-360" onclick="selW('360')">360</button>
+          <button class="sel-btn" id="w-400" onclick="selW('400')">400</button>
+        </div>
+        <div class="seg-row">
+          <button class="sel-btn" id="w-450" onclick="selW('450')">450</button>
+          <button class="sel-btn" id="w-500" onclick="selW('500')">500</button>
+          <button class="sel-btn" id="w-600" onclick="selW('600')">600</button>
+        </div>
+        <div class="field-label" style="margin-top:14px">Высота, см</div>
+        <div class="seg-row">
+          <button class="sel-btn" id="h-250" onclick="selH('250')">250</button>
+          <button class="sel-btn" id="h-270" onclick="selH('270')">270</button>
+        </div>
       </div>
-
-      <div class="field-label" style="margin-top:14px">Модель</div>
-      <div class="model-row">
-        <input type="text" class="model-input" id="modelInput" placeholder="например K7G" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false"/>
-        <button class="model-clear" onclick="clearModel()">×</button>
+      <div class="card">
+        <div class="field-label">Место хранения</div>
+        <div class="place-grid" id="letterGrid"></div>
+        <div class="place-grid-d" id="digitGrid" style="margin-top:7px"></div>
+        <div class="place-preview empty" id="placePreview">не выбрано</div>
       </div>
-
-      <div class="field-label" style="margin-top:14px">Ширина, см</div>
-      <div class="seg-row">
-        <button class="sel-btn" id="w-300" onclick="selW('300')">300</button>
-        <button class="sel-btn" id="w-360" onclick="selW('360')">360</button>
-        <button class="sel-btn" id="w-400" onclick="selW('400')">400</button>
+      <div class="card">
+        <div class="field-label">Состояние</div>
+        <div class="cond-grid">
+          <button class="cond-btn" id="c5" onclick="selCond(5)"><span class="cond-num">5</span><span class="cond-lbl">Как новый</span></button>
+          <button class="cond-btn" id="c4" onclick="selCond(4)"><span class="cond-num">4</span><span class="cond-lbl">Хорошее</span></button>
+          <button class="cond-btn" id="c3" onclick="selCond(3)"><span class="cond-num">3</span><span class="cond-lbl">Утюг</span></button>
+          <button class="cond-btn" id="c2" onclick="selCond(2)"><span class="cond-num">2</span><span class="cond-lbl">Брак</span></button>
+        </div>
       </div>
-      <div class="seg-row">
-        <button class="sel-btn" id="w-450" onclick="selW('450')">450</button>
-        <button class="sel-btn" id="w-500" onclick="selW('500')">500</button>
-        <button class="sel-btn" id="w-600" onclick="selW('600')">600</button>
-      </div>
-
-      <div class="field-label" style="margin-top:14px">Высота, см</div>
-      <div class="seg-row">
-        <button class="sel-btn" id="h-250" onclick="selH('250')">250</button>
-        <button class="sel-btn" id="h-270" onclick="selH('270')">270</button>
+      <button class="submit-btn" id="submitBtn" onclick="doSubmit()" disabled>Добавить на склад</button>
+      <div class="recent-wrap" id="recentWrap" style="display:none">
+        <div class="recent-lbl">Только что добавлено</div>
+        <div id="recentList"></div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="field-label">Место хранения</div>
-      <div class="place-grid" id="letterGrid"></div>
-      <div class="place-grid-d" id="digitGrid" style="margin-top:7px"></div>
-      <div class="place-preview empty" id="placePreview">не выбрано</div>
-    </div>
-
-    <div class="card">
-      <div class="field-label">Состояние</div>
-      <div class="cond-grid">
-        <button class="cond-btn" id="c5" onclick="selCond(5)"><span class="cond-num">5</span><span class="cond-lbl">Как новый</span></button>
-        <button class="cond-btn" id="c4" onclick="selCond(4)"><span class="cond-num">4</span><span class="cond-lbl">Хорошее</span></button>
-        <button class="cond-btn" id="c3" onclick="selCond(3)"><span class="cond-num">3</span><span class="cond-lbl">Утюг</span></button>
-        <button class="cond-btn" id="c2" onclick="selCond(2)"><span class="cond-num">2</span><span class="cond-lbl">Брак</span></button>
+    <div class="tab-content" id="content-search">
+      <div class="card">
+        <div class="field-label">Поиск по артикулу</div>
+        <div class="search-input-wrap">
+          <input type="text" class="search-input" id="searchInput" placeholder="OFE-K7G или K7G..." autocomplete="off" autocorrect="off" spellcheck="false"/>
+          <button class="search-btn" id="searchBtn" onclick="doSearch()">Найти</button>
+        </div>
       </div>
-    </div>
-
-    <button class="submit-btn" id="submitBtn" onclick="doSubmit()" disabled>Добавить на склад</button>
-
-    <div class="recent-wrap" id="recentWrap" style="display:none">
-      <div class="recent-lbl">Только что добавлено</div>
-      <div id="recentList"></div>
+      <div id="searchResults"></div>
     </div>
   </div>
 </div>
+
+<div class="confirm-overlay hidden" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-title">Забрать со склада?</div>
+    <div class="confirm-article" id="confirmArticle"></div>
+    <div class="confirm-sub" id="confirmSub"></div>
+    <div class="confirm-btns">
+      <button class="confirm-cancel" onclick="closeConfirm()">Отмена</button>
+      <button class="confirm-ok" onclick="confirmTake()">Забрать</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 // ═══════════════════════════════════════
-// НАСТРОЙКИ — поменяй перед деплоем
+// НАСТРОЙКИ
 // ═══════════════════════════════════════
 const PIN = "5555";
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlOJBNIK3B70Z_2cK2QNHEMuo0jlzNvMHTrI7kkMQPAIEM6BvnOwHrsHE18AQA9co/exec";
@@ -186,40 +246,38 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlOJBNIK3B70Z_2cK2Q
 const COND_LABELS={5:"Как новый",4:"Хорошее",3:"Утюг",2:"Брак"};
 const LETTERS=["A","B","C","D","E","F","K","L"];
 const DIGITS=["0","1","2","3","4","5","6","7","8","9"];
-let sMat=null,sW=null,sH=null,sLetter=null,sDigit=null,sCond=null,recent=[];
+let sMat=null,sW=null,sH=null,sLetter=null,sDigit=null,sCond=null,recent=[],pendingTake=null;
+
+function switchTab(tab){
+  ["add","search"].forEach(t=>{
+    document.getElementById("tab-"+t).classList.toggle("active",t===tab);
+    document.getElementById("content-"+t).classList.toggle("active",t===tab);
+  });
+  if(tab==="search")document.getElementById("searchInput").focus();
+}
 
 const modelInput=document.getElementById("modelInput");
 modelInput.addEventListener("input",()=>{updateArtPreview();checkReady()});
-
 function selMat(v){["OFE","OFK"].forEach(x=>document.getElementById("mat-"+x).classList.remove("active"));sMat=v;document.getElementById("mat-"+v).classList.add("active");updateArtPreview();checkReady()}
 function selW(v){["300","360","400","450","500","600"].forEach(x=>document.getElementById("w-"+x).classList.remove("active"));sW=v;document.getElementById("w-"+v).classList.add("active");updateArtPreview();checkReady()}
 function selH(v){["250","270"].forEach(x=>document.getElementById("h-"+x).classList.remove("active"));sH=v;document.getElementById("h-"+v).classList.add("active");updateArtPreview();checkReady()}
 function clearModel(){modelInput.value="";updateArtPreview();checkReady()}
-
 function getArticle(){const m=modelInput.value.trim().toUpperCase();if(!sMat||!m||!sW||!sH)return null;return`${sMat}-${m}-${sW}-${sH}`}
-
 function updateArtPreview(){
   const el=document.getElementById("artPreview"),m=modelInput.value.trim().toUpperCase(),art=getArticle();
   if(art){el.innerHTML=`<span class="art-seg">${art}</span>`;return}
-  const mat=sMat?`<span class="art-seg">${sMat}</span>`:`<span class="art-ph">MAT</span>`;
-  const mod=m?`<span class="art-seg">${m}</span>`:`<span class="art-ph">MOD</span>`;
-  const wid=sW?`<span class="art-seg">${sW}</span>`:`<span class="art-ph">ШИР</span>`;
-  const hei=sH?`<span class="art-seg">${sH}</span>`:`<span class="art-ph">ВЫС</span>`;
   const sep=`<span class="art-sep">-</span>`;
-  el.innerHTML=mat+sep+mod+sep+wid+sep+hei;
+  el.innerHTML=(sMat?`<span class="art-seg">${sMat}</span>`:`<span class="art-ph">MAT</span>`)+sep+(m?`<span class="art-seg">${m}</span>`:`<span class="art-ph">MOD</span>`)+sep+(sW?`<span class="art-seg">${sW}</span>`:`<span class="art-ph">ШИР</span>`)+sep+(sH?`<span class="art-seg">${sH}</span>`:`<span class="art-ph">ВЫС</span>`);
 }
-
 function buildGrids(){
   const lg=document.getElementById("letterGrid");
   LETTERS.forEach(l=>{const b=document.createElement("button");b.className="place-btn";b.textContent=l;b.id="L"+l;b.onclick=()=>selLetter(l);lg.appendChild(b)});
   const dg=document.getElementById("digitGrid");
   DIGITS.forEach(d=>{const b=document.createElement("button");b.className="place-btn";b.textContent=d;b.id="N"+d;b.onclick=()=>selDigit(d);dg.appendChild(b)});
 }
-
 function selLetter(l){if(sLetter)document.getElementById("L"+sLetter).classList.remove("active");sLetter=l;document.getElementById("L"+l).classList.add("active");updatePlace();checkReady()}
 function selDigit(d){if(sDigit!==null)document.getElementById("N"+sDigit).classList.remove("active");sDigit=d;document.getElementById("N"+d).classList.add("active");updatePlace();checkReady()}
 function updatePlace(){const p=document.getElementById("placePreview");if(sLetter||sDigit!==null){p.textContent=(sLetter||"?")+(sDigit!==null?sDigit:"?");p.className="place-preview"}else{p.textContent="не выбрано";p.className="place-preview empty"}}
-
 function selCond(n){[2,3,4,5].forEach(i=>document.getElementById("c"+i).classList.remove("active"));sCond=n;document.getElementById("c"+n).classList.add("active");checkReady()}
 function checkReady(){document.getElementById("submitBtn").disabled=!(getArticle()&&sLetter&&sDigit!==null&&sCond)}
 
@@ -234,7 +292,6 @@ async function doSubmit(){
     onSuccess(article,place,cond,condLabel);
   }catch(e){showToast("Ошибка соединения",true);btn.disabled=false;btn.textContent="Добавить на склад";btn.classList.remove("loading")}
 }
-
 function onSuccess(article,place,cond,condLabel){
   recent.unshift({article,place,cond,condLabel,time:new Date()});
   if(recent.length>5)recent.pop();
@@ -242,7 +299,6 @@ function onSuccess(article,place,cond,condLabel){
   document.getElementById("submitBtn").textContent="Добавить на склад";
   document.getElementById("submitBtn").classList.remove("loading");
 }
-
 function resetForm(){
   ["OFE","OFK"].forEach(x=>document.getElementById("mat-"+x).classList.remove("active"));
   ["300","360","400","450","500","600"].forEach(x=>document.getElementById("w-"+x).classList.remove("active"));
@@ -257,7 +313,6 @@ function resetForm(){
   document.getElementById("submitBtn").disabled=true;
   updateArtPreview();
 }
-
 function renderRecent(){
   if(!recent.length)return;
   document.getElementById("recentWrap").style.display="flex";
@@ -267,13 +322,76 @@ function renderRecent(){
   }).join("");
 }
 
+const searchInput=document.getElementById("searchInput");
+searchInput.addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
+searchInput.addEventListener("input",()=>{if(!searchInput.value.trim())document.getElementById("searchResults").innerHTML=""});
+
+async function doSearch(){
+  const q=searchInput.value.trim();
+  if(!q){showToast("Введите артикул для поиска",true);return}
+  const btn=document.getElementById("searchBtn");
+  btn.disabled=true;btn.textContent="...";
+  document.getElementById("searchResults").innerHTML=`<div class="search-status">Ищу...</div>`;
+  if(!SCRIPT_URL){
+    await new Promise(r=>setTimeout(r,700));
+    renderResults([
+      {rowIndex:2,article:"OFE-K7G-300-270",place:"A3",condition:4,date:"01.07.2026"},
+      {rowIndex:3,article:"OFE-K7G-300-270",place:"B1",condition:3,date:"28.06.2026"},
+    ],q);btn.disabled=false;btn.textContent="Найти";return;
+  }
+  try{
+    const resp=await fetch(SCRIPT_URL+"?q="+encodeURIComponent(q.toUpperCase()));
+    const data=await resp.json();
+    renderResults(data.results||[],q);
+  }catch(e){document.getElementById("searchResults").innerHTML=`<div class="search-status">Ошибка соединения</div>`}
+  btn.disabled=false;btn.textContent="Найти";
+}
+function condClass(c){const n=parseInt(c);if(n>=5)return"cond-new";if(n>=4)return"cond-good";if(n>=3)return"cond-ok";return"cond-bad"}
+function renderResults(results,q){
+  const el=document.getElementById("searchResults");
+  if(!results.length){
+    el.innerHTML=`<div class="no-results"><div class="no-results-icon">🔍</div><div class="no-results-title">Не найдено</div><div class="no-results-sub">Артикул «${q}» отсутствует на складе</div></div>`;return;
+  }
+  el.innerHTML=`<div class="results-count" style="margin-bottom:8px">${pluralize(results.length,"позиция","позиции","позиций")} на складе</div>`+
+    `<div class="results-list">`+
+    results.map((r,i)=>`
+      <div class="result-item ${condClass(r.condition)}" id="ri-${i}">
+        <div class="result-left"><div class="result-article">${r.article}</div><div class="result-meta">${r.date||""}</div></div>
+        <div class="result-center"><div class="result-place">${r.place}</div><div class="result-cond">Сост. ${r.condition}</div></div>
+        <button class="take-btn" onclick="askTake(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ri-${i}')">Забрать</button>
+      </div>`).join("")+`</div>`;
+}
+function askTake(rowIndex,article,place,cond,itemId){
+  pendingTake={rowIndex,article,place,cond,itemId};
+  document.getElementById("confirmArticle").textContent=article;
+  document.getElementById("confirmSub").textContent=`Место: ${place} · Состояние: ${cond}`;
+  document.getElementById("confirmOverlay").classList.remove("hidden");
+}
+function closeConfirm(){document.getElementById("confirmOverlay").classList.add("hidden");pendingTake=null}
+async function confirmTake(){
+  if(!pendingTake)return;
+  const{rowIndex,article,itemId}=pendingTake;
+  document.getElementById("confirmOverlay").classList.add("hidden");
+  const itemEl=document.getElementById(itemId);
+  if(itemEl)itemEl.classList.add("removing");
+  if(!SCRIPT_URL){
+    await new Promise(r=>setTimeout(r,500));
+    if(itemEl)itemEl.remove();showToast(article+" убран со склада");pendingTake=null;return;
+  }
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"delete",rowIndex})});
+    if(itemEl)itemEl.remove();showToast(article+" убран со склада");
+  }catch(e){if(itemEl)itemEl.classList.remove("removing");showToast("Ошибка соединения",true)}
+  pendingTake=null;
+}
+function pluralize(n,a,b,c){const m=n%10,M=n%100;if(M>=11&&M<=19)return n+" "+c;if(m===1)return n+" "+a;if(m>=2&&m<=4)return n+" "+b;return n+" "+c}
 function showToast(msg,err=false){
   const t=document.getElementById("toast");
   t.textContent=err?"⚠ "+msg:"✓ "+msg;t.className="toast"+(err?" err":"");
   requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add("visible")));
   setTimeout(()=>t.classList.remove("visible"),2500);
 }
-
 const pinInput=document.getElementById("pinInput");
 pinInput.addEventListener("input",()=>{
   const v=pinInput.value.replace(/\D/g,"").slice(0,4);pinInput.value=v;
@@ -289,10 +407,8 @@ pinInput.addEventListener("input",()=>{
     }
   }
 });
-
 function showMain(){document.getElementById("pinScreen").style.display="none";document.getElementById("mainScreen").classList.add("visible")}
 function logout(){document.getElementById("pinScreen").style.display="flex";document.getElementById("mainScreen").classList.remove("visible");pinInput.value="";document.querySelectorAll(".pin-dot").forEach(d=>d.className="pin-dot");resetForm()}
-
 buildGrids();updateArtPreview();pinInput.focus();
 </script>
 </body>
