@@ -135,6 +135,13 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .audit-item.cond-ok{border-left:3px solid #D97706}
 .audit-item.cond-good{border-left:3px solid var(--brand)}
 .audit-item.cond-new{border-left:3px solid #22C55E}
+.audit-item{cursor:pointer}
+.audit-item.checked{background:#F0FAF4;border-color:#86EFAC;opacity:.75}
+.audit-item.checked .audit-item-article{text-decoration:line-through;color:var(--muted)}
+.audit-item.checked .check-icon{opacity:1;transform:scale(1)}
+.check-icon{font-size:20px;opacity:0;transform:scale(.5);transition:all .2s;flex-shrink:0}
+.audit-counter{text-align:center;font-size:13px;color:var(--muted);font-weight:600;padding:4px 0}
+.audit-counter.done{color:#16803C}
 .audit-item.removing{opacity:.3;pointer-events:none;transition:opacity .3s}
 .audit-item-info{flex:1;min-width:0}
 .audit-item-article{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -545,17 +552,29 @@ function renderShelf(items,shelf){
   if(!items.length){
     el.innerHTML=`<div class="no-results"><div class="no-results-icon">📭</div><div class="no-results-title">Полка пуста</div><div class="no-results-sub">На ${shelf} ничего нет в базе</div></div>`;return;
   }
-  el.innerHTML=items.map((r,i)=>`
-    <div class="audit-item ${condClass(r.condition)}" id="ai-${i}">
+  el.innerHTML=`<div class="audit-counter" id="auditCounter">Найдено: 0 из ${items.length}</div>`+
+  items.map((r,i)=>`
+    <div class="audit-item ${condClass(r.condition)}" id="ai-${i}" onclick="toggleAuditCheck(this)">
+      <div class="check-icon">✅</div>
       <div class="audit-item-info">
         <div class="audit-item-article">${r.article}</div>
         <div class="audit-item-meta">Сост. ${r.condition} · ${r.date||""}</div>
       </div>
       <div class="audit-item-actions">
-        <button class="icon-btn edit" onclick="askEdit(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ai-${i}')">✏️</button>
-        <button class="icon-btn del" onclick="askTake(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ai-${i}')">🗑</button>
+        <button class="icon-btn edit" onclick="event.stopPropagation();askEdit(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ai-${i}')">✏️</button>
+        <button class="icon-btn del" onclick="event.stopPropagation();askTake(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ai-${i}')">🗑</button>
       </div>
     </div>`).join("");
+}
+function toggleAuditCheck(el){
+  el.classList.toggle("checked");
+  const total=document.querySelectorAll(".audit-item").length;
+  const found=document.querySelectorAll(".audit-item.checked").length;
+  const counter=document.getElementById("auditCounter");
+  if(counter){
+    counter.textContent=`Найдено: ${found} из ${total}`;
+    counter.className="audit-counter"+(found===total?" done":"");
+  }
 }
 
 function askTake(rowIndex,article,place,cond,itemId){
