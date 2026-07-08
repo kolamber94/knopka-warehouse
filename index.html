@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
   --brand:#274E5A;--brand-h:#3A6B7A;--brand-dim:#EBF2F4;--brand-b:#B8D4DA;
-  --magenta:#FF3EB5;--magenta-dim:#FFF0F8;--magenta-b:#FFAEDD;
+  --magenta:#FF3EB5;--magenta-dim:#FFF0F8;
   --bg:#F6F8F9;--surf:#fff;--brd:#E2E8EA;
   --text:#1A2E34;--muted:#6B8A93;--r:10px;
 }
@@ -32,8 +32,8 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .main-screen{display:none;flex-direction:column;gap:0}
 .main-screen.visible{display:flex}
-.tabs{display:flex;background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:4px;margin-bottom:14px;gap:4px}
-.tab-btn{flex:1;padding:10px;border:none;background:transparent;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.tabs{display:flex;background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:4px;margin-bottom:14px;gap:3px}
+.tab-btn{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
 .tab-btn.active{background:var(--brand);color:#fff}
 .tab-content{display:none;flex-direction:column;gap:14px}
 .tab-content.active{display:flex}
@@ -101,20 +101,68 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .result-cond{font-size:11px;color:var(--muted);margin-top:2px}
 .take-btn{background:#EF4444;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;padding:10px 12px;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
 .take-btn:active{transform:scale(.95)}
-.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:200;padding:16px}
-.confirm-overlay.hidden{display:none}
-.confirm-box{background:var(--surf);border-radius:20px;padding:24px;width:100%;max-width:400px}
-.confirm-title{font-size:17px;font-weight:700;color:var(--text);margin-bottom:6px}
-.confirm-article{font-size:20px;font-weight:800;color:var(--brand);margin-bottom:4px;letter-spacing:.03em}
-.confirm-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
-.confirm-btns{display:flex;gap:10px}
-.confirm-cancel{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:var(--r);color:var(--text);font-size:15px;font-weight:600;padding:14px;cursor:pointer}
-.confirm-ok{flex:1;background:#EF4444;border:none;border-radius:var(--r);color:#fff;font-size:15px;font-weight:700;padding:14px;cursor:pointer}
 .no-results{text-align:center;padding:24px 16px;background:var(--surf);border:1px solid var(--brd);border-radius:14px}
 .no-results-icon{font-size:32px;margin-bottom:8px}
 .no-results-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px}
 .no-results-sub{font-size:13px;color:var(--muted)}
 .results-count{font-size:12px;color:var(--muted);font-weight:600;padding:0 2px}
+.audit-start{display:flex;flex-direction:column;gap:12px}
+.audit-option{background:var(--surf);border:1.5px solid var(--brd);border-radius:14px;padding:18px;cursor:pointer;transition:all .15s;text-align:left}
+.audit-option:hover{border-color:var(--brand)}
+.audit-option.selected{border-color:var(--brand);background:var(--brand-dim)}
+.audit-option-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
+.audit-option-sub{font-size:13px;color:var(--muted)}
+.shelf-picker{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.shelf-picker-row{display:flex;gap:8px;align-items:center}
+.shelf-picker-label{font-size:13px;color:var(--muted);font-weight:600;min-width:56px}
+.shelf-picker-btns{display:flex;gap:6px;flex-wrap:wrap}
+.sp-btn{background:var(--bg);border:1.5px solid var(--brd);border-radius:7px;color:var(--text);font-size:14px;font-weight:600;padding:9px 10px;cursor:pointer;transition:all .12s}
+.sp-btn.active{background:var(--brand-dim);border-color:var(--brand);color:var(--brand)}
+.sp-btn:active{transform:scale(.95)}
+.shelf-preview-box{background:var(--brand-dim);border:1.5px solid var(--brand-b);border-radius:var(--r);padding:12px;text-align:center;font-size:22px;font-weight:800;color:var(--brand);letter-spacing:.06em;min-height:48px;display:flex;align-items:center;justify-content:center}
+.audit-start-btn{width:100%;background:var(--brand);border:none;border-radius:var(--r);color:#fff;font-size:16px;font-weight:700;padding:17px;cursor:pointer;transition:all .15s}
+.audit-start-btn:disabled{background:var(--brd);color:var(--muted);cursor:not-allowed}
+.audit-start-btn:not(:disabled):hover{background:var(--brand-h)}
+.shelf-header{background:var(--brand);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.shelf-name{font-size:28px;font-weight:800;color:#fff;line-height:1}
+.shelf-count{font-size:13px;color:var(--brand-b);margin-top:2px}
+.shelf-nav{display:flex;gap:8px}
+.shelf-nav-btn{background:rgba(255,255,255,.15);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer;transition:all .15s}
+.shelf-nav-btn:hover{background:rgba(255,255,255,.25)}
+.shelf-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.audit-item{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.audit-item.cond-bad{border-left:3px solid #EF4444}
+.audit-item.cond-ok{border-left:3px solid #D97706}
+.audit-item.cond-good{border-left:3px solid var(--brand)}
+.audit-item.cond-new{border-left:3px solid #22C55E}
+.audit-item.removing{opacity:.3;pointer-events:none;transition:opacity .3s}
+.audit-item-info{flex:1;min-width:0}
+.audit-item-article{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audit-item-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.audit-item-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--muted);font-size:16px;padding:8px 10px;cursor:pointer;transition:all .15s;line-height:1}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn.del{border-color:#FECACA;color:#EF4444;background:#FFF5F5}
+.icon-btn.edit{border-color:var(--brand-b);color:var(--brand);background:var(--brand-dim)}
+.audit-end-btn{width:100%;background:#22C55E;border:none;border-radius:var(--r);color:#fff;font-size:15px;font-weight:700;padding:15px;cursor:pointer;transition:all .15s}
+.audit-end-btn:hover{background:#16A34A}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:200;padding:16px}
+.overlay.hidden{display:none}
+.dialog{background:var(--surf);border-radius:20px;padding:24px;width:100%;max-width:400px}
+.dialog-title{font-size:17px;font-weight:700;color:var(--text);margin-bottom:16px}
+.dialog-field{margin-bottom:12px}
+.dialog-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dialog-input{width:100%;background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--text);font-size:15px;font-weight:600;padding:12px;outline:none;text-transform:uppercase;letter-spacing:.04em}
+.dialog-input:focus{border-color:var(--brand)}
+.dialog-cond{display:flex;gap:6px;margin-top:4px}
+.dc-btn{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:8px;color:var(--muted);font-size:14px;font-weight:700;padding:10px 4px;cursor:pointer;transition:all .12s;text-align:center}
+.dc-btn.active{background:var(--magenta-dim);border-color:var(--magenta);color:var(--magenta)}
+.dialog-btns{display:flex;gap:10px;margin-top:20px}
+.dialog-cancel{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:var(--r);color:var(--text);font-size:15px;font-weight:600;padding:14px;cursor:pointer}
+.dialog-ok{flex:1;background:var(--brand);border:none;border-radius:var(--r);color:#fff;font-size:15px;font-weight:700;padding:14px;cursor:pointer}
+.dialog-ok.red{background:#EF4444}
+.confirm-article{font-size:18px;font-weight:800;color:var(--brand);margin-bottom:4px}
+.confirm-sub{font-size:14px;color:var(--muted);margin-bottom:4px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:13px 22px;border-radius:100px;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;z-index:300}
 .toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{background:#EF4444}
@@ -151,8 +199,9 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
       <button class="logout-btn" onclick="logout()">Выйти</button>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" id="tab-add" onclick="switchTab('add')">➕ Добавить</button>
-      <button class="tab-btn" id="tab-search" onclick="switchTab('search')">🔍 Поиск</button>
+      <button class="tab-btn active" id="tab-add" onclick="switchTab('add')">➕</button>
+      <button class="tab-btn" id="tab-search" onclick="switchTab('search')">🔍</button>
+      <button class="tab-btn" id="tab-audit" onclick="switchTab('audit')">📋 Сверка</button>
     </div>
 
     <div class="tab-content active" id="content-add">
@@ -218,17 +267,91 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
       </div>
       <div id="searchResults"></div>
     </div>
+
+    <div class="tab-content" id="content-audit">
+      <div id="auditStart">
+        <div class="card">
+          <div class="field-label">Режим инвентаризации</div>
+          <div class="audit-start" style="margin-bottom:14px">
+            <div class="audit-option selected" id="opt-full" onclick="selectAuditMode('full')">
+              <div class="audit-option-title">📦 Полная инвентаризация</div>
+              <div class="audit-option-sub">Начать с полки A0</div>
+            </div>
+            <div class="audit-option" id="opt-continue" onclick="selectAuditMode('continue')">
+              <div class="audit-option-title">▶️ Продолжить с полки</div>
+              <div class="audit-option-sub">Выбрать начальную точку</div>
+            </div>
+          </div>
+          <div id="shelfPickerWrap" style="display:none">
+            <div class="field-label">Начать с полки</div>
+            <div class="shelf-picker">
+              <div class="shelf-picker-row">
+                <div class="shelf-picker-label">Буква</div>
+                <div class="shelf-picker-btns" id="spLetters"></div>
+              </div>
+              <div class="shelf-picker-row">
+                <div class="shelf-picker-label">Цифра</div>
+                <div class="shelf-picker-btns" id="spDigits"></div>
+              </div>
+            </div>
+            <div class="shelf-preview-box" id="spPreview" style="margin-top:12px">—</div>
+          </div>
+        </div>
+        <button class="audit-start-btn" id="auditStartBtn" onclick="startAudit()">Начать сверку</button>
+      </div>
+      <div id="auditMode" style="display:none">
+        <div class="shelf-header">
+          <div>
+            <div class="shelf-name" id="auditShelfName">A0</div>
+            <div class="shelf-count" id="auditShelfCount">загружаю...</div>
+          </div>
+          <div class="shelf-nav">
+            <button class="shelf-nav-btn" id="prevShelfBtn" onclick="prevShelf()" disabled>← Пред</button>
+            <button class="shelf-nav-btn" id="nextShelfBtn" onclick="nextShelf()">След →</button>
+          </div>
+        </div>
+        <div id="auditItems" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button class="audit-end-btn" onclick="endAudit()">✓ Завершить сверку</button>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="confirm-overlay hidden" id="confirmOverlay">
-  <div class="confirm-box">
-    <div class="confirm-title">Забрать со склада?</div>
+<div class="overlay hidden" id="confirmOverlay">
+  <div class="dialog">
+    <div class="dialog-title">Убрать со склада?</div>
     <div class="confirm-article" id="confirmArticle"></div>
     <div class="confirm-sub" id="confirmSub"></div>
-    <div class="confirm-btns">
-      <button class="confirm-cancel" onclick="closeConfirm()">Отмена</button>
-      <button class="confirm-ok" onclick="confirmTake()">Забрать</button>
+    <div class="dialog-btns">
+      <button class="dialog-cancel" onclick="closeConfirm()">Отмена</button>
+      <button class="dialog-ok red" onclick="confirmTake()">Убрать</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="editOverlay">
+  <div class="dialog">
+    <div class="dialog-title">Редактировать</div>
+    <div class="dialog-field">
+      <div class="dialog-label">Артикул</div>
+      <input type="text" class="dialog-input" id="editArticle" autocomplete="off" autocorrect="off" spellcheck="false"/>
+    </div>
+    <div class="dialog-field">
+      <div class="dialog-label">Место</div>
+      <input type="text" class="dialog-input" id="editPlace" maxlength="2" autocomplete="off"/>
+    </div>
+    <div class="dialog-field">
+      <div class="dialog-label">Состояние</div>
+      <div class="dialog-cond">
+        <button class="dc-btn" id="ec5" onclick="selEditCond(5)">5</button>
+        <button class="dc-btn" id="ec4" onclick="selEditCond(4)">4</button>
+        <button class="dc-btn" id="ec3" onclick="selEditCond(3)">3</button>
+        <button class="dc-btn" id="ec2" onclick="selEditCond(2)">2</button>
+      </div>
+    </div>
+    <div class="dialog-btns">
+      <button class="dialog-cancel" onclick="closeEdit()">Отмена</button>
+      <button class="dialog-ok" onclick="confirmEdit()">Сохранить</button>
     </div>
   </div>
 </div>
@@ -237,7 +360,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
 <script>
 // ═══════════════════════════════════════
-// НАСТРОЙКИ
+// НАСТРОЙКИ — поменяй перед деплоем
 // ═══════════════════════════════════════
 const PIN = "5555";
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlOJBNIK3B70Z_2cK2QNHEMuo0jlzNvMHTrI7kkMQPAIEM6BvnOwHrsHE18AQA9co/exec";
@@ -246,10 +369,16 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlOJBNIK3B70Z_2cK2Q
 const COND_LABELS={5:"Как новый",4:"Хорошее",3:"Утюг",2:"Брак"};
 const LETTERS=["A","B","C","D","E","F","K","L"];
 const DIGITS=["0","1","2","3","4","5","6","7","8","9"];
-let sMat=null,sW=null,sH=null,sLetter=null,sDigit=null,sCond=null,recent=[],pendingTake=null;
+const ALL_SHELVES=[];
+LETTERS.forEach(l=>DIGITS.forEach(d=>ALL_SHELVES.push(l+d)));
+
+let sMat=null,sW=null,sH=null,sLetter=null,sDigit=null,sCond=null,recent=[];
+let pendingTake=null,pendingEdit=null,editCond=null;
+let auditMode="full",spLetter=null,spDigit=null;
+let currentShelfIdx=0;
 
 function switchTab(tab){
-  ["add","search"].forEach(t=>{
+  ["add","search","audit"].forEach(t=>{
     document.getElementById("tab-"+t).classList.toggle("active",t===tab);
     document.getElementById("content-"+t).classList.toggle("active",t===tab);
   });
@@ -280,19 +409,18 @@ function selDigit(d){if(sDigit!==null)document.getElementById("N"+sDigit).classL
 function updatePlace(){const p=document.getElementById("placePreview");if(sLetter||sDigit!==null){p.textContent=(sLetter||"?")+(sDigit!==null?sDigit:"?");p.className="place-preview"}else{p.textContent="не выбрано";p.className="place-preview empty"}}
 function selCond(n){[2,3,4,5].forEach(i=>document.getElementById("c"+i).classList.remove("active"));sCond=n;document.getElementById("c"+n).classList.add("active");checkReady()}
 function checkReady(){document.getElementById("submitBtn").disabled=!(getArticle()&&sLetter&&sDigit!==null&&sCond)}
-
 async function doSubmit(){
   const article=getArticle(),place=sLetter+sDigit,cond=sCond,condLabel=COND_LABELS[cond];
   const btn=document.getElementById("submitBtn");
   btn.disabled=true;btn.textContent="Добавляю...";btn.classList.add("loading");
-  if(!SCRIPT_URL){await new Promise(r=>setTimeout(r,600));onSuccess(article,place,cond,condLabel);return}
+  if(!SCRIPT_URL){await new Promise(r=>setTimeout(r,600));onAddSuccess(article,place,cond,condLabel);return}
   try{
     await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({article,place,condition:cond,conditionLabel:condLabel,date:new Date().toLocaleDateString("ru-RU")})});
-    onSuccess(article,place,cond,condLabel);
+    onAddSuccess(article,place,cond,condLabel);
   }catch(e){showToast("Ошибка соединения",true);btn.disabled=false;btn.textContent="Добавить на склад";btn.classList.remove("loading")}
 }
-function onSuccess(article,place,cond,condLabel){
+function onAddSuccess(article,place,cond,condLabel){
   recent.unshift({article,place,cond,condLabel,time:new Date()});
   if(recent.length>5)recent.pop();
   renderRecent();showToast(article+" → "+place);resetForm();
@@ -325,7 +453,6 @@ function renderRecent(){
 const searchInput=document.getElementById("searchInput");
 searchInput.addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 searchInput.addEventListener("input",()=>{if(!searchInput.value.trim())document.getElementById("searchResults").innerHTML=""});
-
 async function doSearch(){
   const q=searchInput.value.trim();
   if(!q){showToast("Введите артикул для поиска",true);return}
@@ -334,7 +461,7 @@ async function doSearch(){
   document.getElementById("searchResults").innerHTML=`<div class="search-status">Ищу...</div>`;
   if(!SCRIPT_URL){
     await new Promise(r=>setTimeout(r,700));
-    renderResults([
+    renderSearchResults([
       {rowIndex:2,article:"OFE-K7G-300-270",place:"A3",condition:4,date:"01.07.2026"},
       {rowIndex:3,article:"OFE-K7G-300-270",place:"B1",condition:3,date:"28.06.2026"},
     ],q);btn.disabled=false;btn.textContent="Найти";return;
@@ -342,12 +469,12 @@ async function doSearch(){
   try{
     const resp=await fetch(SCRIPT_URL+"?q="+encodeURIComponent(q.toUpperCase()));
     const data=await resp.json();
-    renderResults(data.results||[],q);
+    renderSearchResults(data.results||[],q);
   }catch(e){document.getElementById("searchResults").innerHTML=`<div class="search-status">Ошибка соединения</div>`}
   btn.disabled=false;btn.textContent="Найти";
 }
 function condClass(c){const n=parseInt(c);if(n>=5)return"cond-new";if(n>=4)return"cond-good";if(n>=3)return"cond-ok";return"cond-bad"}
-function renderResults(results,q){
+function renderSearchResults(results,q){
   const el=document.getElementById("searchResults");
   if(!results.length){
     el.innerHTML=`<div class="no-results"><div class="no-results-icon">🔍</div><div class="no-results-title">Не найдено</div><div class="no-results-sub">Артикул «${q}» отсутствует на складе</div></div>`;return;
@@ -361,6 +488,76 @@ function renderResults(results,q){
         <button class="take-btn" onclick="askTake(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ri-${i}')">Забрать</button>
       </div>`).join("")+`</div>`;
 }
+
+function buildShelfPicker(){
+  const sl=document.getElementById("spLetters");
+  LETTERS.forEach(l=>{const b=document.createElement("button");b.className="sp-btn";b.textContent=l;b.id="sp-L"+l;b.onclick=()=>pickSpLetter(l);sl.appendChild(b)});
+  const sd=document.getElementById("spDigits");
+  DIGITS.forEach(d=>{const b=document.createElement("button");b.className="sp-btn";b.textContent=d;b.id="sp-N"+d;b.onclick=()=>pickSpDigit(d);sd.appendChild(b)});
+}
+function pickSpLetter(l){if(spLetter)document.getElementById("sp-L"+spLetter).classList.remove("active");spLetter=l;document.getElementById("sp-L"+l).classList.add("active");updateSpPreview();updateAuditStartBtn()}
+function pickSpDigit(d){if(spDigit!==null)document.getElementById("sp-N"+spDigit).classList.remove("active");spDigit=d;document.getElementById("sp-N"+d).classList.add("active");updateSpPreview();updateAuditStartBtn()}
+function updateSpPreview(){document.getElementById("spPreview").textContent=(spLetter||"?")+(spDigit!==null?spDigit:"?")}
+function selectAuditMode(mode){
+  auditMode=mode;
+  document.getElementById("opt-full").classList.toggle("selected",mode==="full");
+  document.getElementById("opt-continue").classList.toggle("selected",mode==="continue");
+  document.getElementById("shelfPickerWrap").style.display=mode==="continue"?"block":"none";
+  updateAuditStartBtn();
+}
+function updateAuditStartBtn(){document.getElementById("auditStartBtn").disabled=auditMode==="continue"&&!(spLetter&&spDigit!==null)}
+async function startAudit(){
+  let startShelf="A0";
+  if(auditMode==="continue"){if(!spLetter||spDigit===null){showToast("Выберите полку",true);return}startShelf=spLetter+spDigit}
+  currentShelfIdx=ALL_SHELVES.indexOf(startShelf);
+  if(currentShelfIdx<0)currentShelfIdx=0;
+  document.getElementById("auditStart").style.display="none";
+  const am=document.getElementById("auditMode");
+  am.style.display="flex";am.style.flexDirection="column";am.style.gap="12px";
+  await loadShelf();
+}
+function endAudit(){document.getElementById("auditStart").style.display="block";document.getElementById("auditMode").style.display="none";showToast("Сверка завершена")}
+async function prevShelf(){if(currentShelfIdx>0){currentShelfIdx--;await loadShelf()}}
+async function nextShelf(){if(currentShelfIdx<ALL_SHELVES.length-1){currentShelfIdx++;await loadShelf()}}
+async function loadShelf(){
+  const shelf=ALL_SHELVES[currentShelfIdx];
+  document.getElementById("auditShelfName").textContent=shelf;
+  document.getElementById("auditShelfCount").textContent="загружаю...";
+  document.getElementById("auditItems").innerHTML=`<div class="search-status">Загружаю...</div>`;
+  document.getElementById("prevShelfBtn").disabled=currentShelfIdx===0;
+  document.getElementById("nextShelfBtn").disabled=currentShelfIdx===ALL_SHELVES.length-1;
+  if(!SCRIPT_URL){
+    await new Promise(r=>setTimeout(r,400));
+    renderShelf(shelf==="A3"?[
+      {rowIndex:2,article:"OFE-K7G-300-270",place:"A3",condition:4,date:"01.07.2026"},
+      {rowIndex:5,article:"OFK-LV2-500-250",place:"A3",condition:5,date:"28.06.2026"},
+    ]:[],shelf);return;
+  }
+  try{
+    const resp=await fetch(SCRIPT_URL+"?shelf="+encodeURIComponent(shelf));
+    const data=await resp.json();
+    renderShelf(data.results||[],shelf);
+  }catch(e){document.getElementById("auditItems").innerHTML=`<div class="search-status">Ошибка загрузки</div>`}
+}
+function renderShelf(items,shelf){
+  document.getElementById("auditShelfCount").textContent=items.length===0?"пусто":pluralize(items.length,"позиция","позиции","позиций");
+  const el=document.getElementById("auditItems");
+  if(!items.length){
+    el.innerHTML=`<div class="no-results"><div class="no-results-icon">📭</div><div class="no-results-title">Полка пуста</div><div class="no-results-sub">На ${shelf} ничего нет в базе</div></div>`;return;
+  }
+  el.innerHTML=items.map((r,i)=>`
+    <div class="audit-item ${condClass(r.condition)}" id="ai-${i}">
+      <div class="audit-item-info">
+        <div class="audit-item-article">${r.article}</div>
+        <div class="audit-item-meta">Сост. ${r.condition} · ${r.date||""}</div>
+      </div>
+      <div class="audit-item-actions">
+        <button class="icon-btn edit" onclick="askEdit(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ai-${i}')">✏️</button>
+        <button class="icon-btn del" onclick="askTake(${r.rowIndex},'${r.article}','${r.place}',${r.condition},'ai-${i}')">🗑</button>
+      </div>
+    </div>`).join("");
+}
+
 function askTake(rowIndex,article,place,cond,itemId){
   pendingTake={rowIndex,article,place,cond,itemId};
   document.getElementById("confirmArticle").textContent=article;
@@ -374,10 +571,7 @@ async function confirmTake(){
   document.getElementById("confirmOverlay").classList.add("hidden");
   const itemEl=document.getElementById(itemId);
   if(itemEl)itemEl.classList.add("removing");
-  if(!SCRIPT_URL){
-    await new Promise(r=>setTimeout(r,500));
-    if(itemEl)itemEl.remove();showToast(article+" убран со склада");pendingTake=null;return;
-  }
+  if(!SCRIPT_URL){await new Promise(r=>setTimeout(r,500));if(itemEl)itemEl.remove();showToast(article+" убран со склада");pendingTake=null;return}
   try{
     await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({action:"delete",rowIndex})});
@@ -385,6 +579,40 @@ async function confirmTake(){
   }catch(e){if(itemEl)itemEl.classList.remove("removing");showToast("Ошибка соединения",true)}
   pendingTake=null;
 }
+
+function askEdit(rowIndex,article,place,cond,itemId){
+  pendingEdit={rowIndex,article,place,cond,itemId};
+  document.getElementById("editArticle").value=article;
+  document.getElementById("editPlace").value=place;
+  editCond=parseInt(cond);
+  [2,3,4,5].forEach(i=>document.getElementById("ec"+i).classList.remove("active"));
+  document.getElementById("ec"+editCond).classList.add("active");
+  document.getElementById("editOverlay").classList.remove("hidden");
+}
+function closeEdit(){document.getElementById("editOverlay").classList.add("hidden");pendingEdit=null;editCond=null}
+function selEditCond(n){[2,3,4,5].forEach(i=>document.getElementById("ec"+i).classList.remove("active"));editCond=n;document.getElementById("ec"+n).classList.add("active")}
+async function confirmEdit(){
+  if(!pendingEdit)return;
+  const newArticle=document.getElementById("editArticle").value.trim().toUpperCase();
+  const newPlace=document.getElementById("editPlace").value.trim().toUpperCase();
+  if(!newArticle||!newPlace||!editCond){showToast("Заполните все поля",true);return}
+  document.getElementById("editOverlay").classList.add("hidden");
+  const{rowIndex,itemId}=pendingEdit;
+  if(!SCRIPT_URL){
+    const el=document.getElementById(itemId);
+    if(el){const a=el.querySelector(".audit-item-article,.result-article");const m=el.querySelector(".audit-item-meta,.result-meta");if(a)a.textContent=newArticle;if(m)m.textContent=`Сост. ${editCond}`}
+    showToast("Сохранено");pendingEdit=null;return;
+  }
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"update",rowIndex,article:newArticle,place:newPlace,condition:editCond})});
+    const el=document.getElementById(itemId);
+    if(el){const a=el.querySelector(".audit-item-article,.result-article");const m=el.querySelector(".audit-item-meta,.result-meta");if(a)a.textContent=newArticle;if(m)m.textContent=`Сост. ${editCond}`}
+    showToast("Сохранено");
+  }catch(e){showToast("Ошибка соединения",true)}
+  pendingEdit=null;
+}
+
 function pluralize(n,a,b,c){const m=n%10,M=n%100;if(M>=11&&M<=19)return n+" "+c;if(m===1)return n+" "+a;if(m>=2&&m<=4)return n+" "+b;return n+" "+c}
 function showToast(msg,err=false){
   const t=document.getElementById("toast");
@@ -409,7 +637,7 @@ pinInput.addEventListener("input",()=>{
 });
 function showMain(){document.getElementById("pinScreen").style.display="none";document.getElementById("mainScreen").classList.add("visible")}
 function logout(){document.getElementById("pinScreen").style.display="flex";document.getElementById("mainScreen").classList.remove("visible");pinInput.value="";document.querySelectorAll(".pin-dot").forEach(d=>d.className="pin-dot");resetForm()}
-buildGrids();updateArtPreview();pinInput.focus();
+buildGrids();buildShelfPicker();updateArtPreview();pinInput.focus();
 </script>
 </body>
 </html>
